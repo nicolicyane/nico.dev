@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1040" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="57" y1="52" x2="925" y2="1040" gradientUnits="userSpaceOnUse"><stop stop-color="#F1F3F0"/><stop offset="1" stop-color="#CFD9D4"/></linearGradient>
+    <linearGradient id="chart" x1="473" y1="506" x2="473" y2="768" gradientUnits="userSpaceOnUse"><stop stop-color="#E57C67" stop-opacity=".44"/><stop offset="1" stop-color="#E57C67" stop-opacity="0"/></linearGradient>
+    <filter id="shadow" x="100" y="139" width="785" height="794" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="19" stdDeviation="20" flood-color="#25352F" flood-opacity=".12"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v1040H0z"/>
+  <g filter="url(#shadow)"><rect x="139" y="176" width="685" height="715" rx="7" fill="#FFF"/></g>
+  <rect x="139" y="176" width="685" height="65" fill="#F8F9F7"/><path d="M139 241h685" stroke="#E5E9E5"/>
+  <circle cx="171" cy="209" r="7" fill="#E77E68"/><circle cx="193" cy="209" r="7" fill="#EAC56D"/><circle cx="215" cy="209" r="7" fill="#94B6A2"/>
+  <rect x="165" y="275" width="120" height="585" fill="#F7F8F6"/>
+  <rect x="184" y="301" width="76" height="9" rx="4.5" fill="#53655B"/><rect x="184" y="355" width="57" height="6" rx="3" fill="#CBD2CD"/><rect x="184" y="382" width="65" height="6" rx="3" fill="#CBD2CD"/><rect x="184" y="409" width="47" height="6" rx="3" fill="#CBD2CD"/><rect x="184" y="454" width="65" height="6" rx="3" fill="#CBD2CD"/>
+  <text x="317" y="316" fill="#293831" font-family="Arial,sans-serif" font-size="25" font-weight="600" letter-spacing="-1">Overview</text>
+  <rect x="318" y="348" width="465" height="124" rx="4" fill="#F8F9F7" stroke="#E8ECE8"/>
+  <rect x="339" y="369" width="89" height="8" rx="4" fill="#C4CDC7"/><rect x="339" y="399" width="123" height="30" rx="3" fill="#33473D" opacity=".9"/>
+  <rect x="482" y="369" width="89" height="8" rx="4" fill="#C4CDC7"/><rect x="482" y="399" width="93" height="30" rx="3" fill="#D77A68" opacity=".9"/>
+  <rect x="625" y="369" width="89" height="8" rx="4" fill="#C4CDC7"/><rect x="625" y="399" width="108" height="30" rx="3" fill="#8AA894" opacity=".9"/>
+  <rect x="318" y="495" width="465" height="261" rx="4" fill="#FBFCFA" stroke="#E8ECE8"/>
+  <path d="M344 716h413M344 661h413M344 606h413M344 551h413" stroke="#E7EBE8"/>
+  <path d="M344 690c47-38 76-17 119-43s61-74 107-58 51 47 100 4 63-29 87-53v183H344v-33Z" fill="url(#chart)"/>
+  <path d="M344 690c47-38 76-17 119-43s61-74 107-58 51 47 100 4 63-29 87-53" stroke="#D76F5E" stroke-width="4" stroke-linecap="round"/>
+  <rect x="318" y="780" width="220" height="59" rx="4" fill="#F8F9F7" stroke="#E8ECE8"/><rect x="555" y="780" width="228" height="59" rx="4" fill="#F8F9F7" stroke="#E8ECE8"/>
+  <path d="M45 90h58" stroke="#31483C" stroke-width="2"/><text x="45" y="141" fill="#31483C" font-family="Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="6">EC / DATA</text>
+  <text x="699" y="969" fill="#53655B" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">SYSTEMS / SIGNALS</text>
+</svg>

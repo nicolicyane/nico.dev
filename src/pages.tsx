@@ -1,113 +1,43 @@
 import { profile, tools } from "./content.js";
-import { Action } from "./layout.js";
+import { DiagonalArrow, PageLink } from "./layout.js";
 import { HomeProjects } from "./work.js";
 
-export function Home() {
+export function Home({ discipline }: { discipline?: string | null }) {
   return (
     <>
-      <section
-        className="portfolio-hero shell"
-        aria-labelledby="portfolio-title"
-      >
-        <h1 className="sr-only" id="portfolio-title">
-          {profile.name} — {profile.role}
-        </h1>
-        <div
-          className="name-stage"
-          tabIndex={0}
-          aria-label="Name animation. Focus here to pause."
-        >
-          <div className="name-marquee" aria-hidden="true">
-            <span>Nicole Licyane — Nicole Licyane —&nbsp;</span>
-            <span>Nicole Licyane — Nicole Licyane —&nbsp;</span>
-          </div>
+      <section className="home-intro" aria-labelledby="portfolio-title">
+        <nav className="home-contact-links" aria-label="Contact links">
+          {profile.linkedIn && (
+            <a href={profile.linkedIn}>LinkedIn <DiagonalArrow /></a>
+          )}
+          {profile.email && (
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          )}
+        </nav>
+        <div className="home-intro-content">
           <img
-            className={`name-portrait${profile.portrait ? "" : " name-illustration"}`}
+            className="home-intro-portrait"
             src={profile.portrait || "/portrait.webp"}
             width={758}
             height={820}
-            alt={
-              profile.portrait
-                ? "Nicole Licyane"
-                : "Illustrated portrait of Nicole Licyane"
-            }
+            alt={profile.portrait ? `Portrait of ${profile.name}` : ""}
             fetchPriority="high"
           />
-        </div>
-        <div className="hero-summary">
-          <ul aria-label="Specialties">
-            <li>Product Design</li>
-            <li>Web Design</li>
-            <li>Creative Development</li>
-          </ul>
-          <p>
-            I’m Nicole Licyane, a Brazilian designer and developer working
-            across digital products, websites and creative technology.
-          </p>
-        </div>
-      </section>
-      <HomeProjects />
-      <section
-        className="home-profile shell"
-        aria-labelledby="home-profile-title"
-      >
-        <p id="skill-instructions" className="sr-only">
-          Drag a skill to move it, or use the left and right arrow keys. Press
-          Escape to reset its position.
-        </p>
-        <ul
-          className="home-skills"
-          data-skill-motion
-          aria-label="Design and development skills"
-        >
-          {[
-            "UI/UX Design",
-            "Product Design",
-            "Design Systems",
-            "Brand Identity",
-            "Framer Development",
-            "Creative Development",
-            "Prototyping",
-            "Responsive Design",
-          ].map((skill) => (
-            <li key={skill} tabIndex={0} aria-describedby="skill-instructions">
-              {skill}
-            </li>
-          ))}
-        </ul>
-        <div className="home-profile-grid">
           <div>
-            <h2 id="home-profile-title">Who I am</h2>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-              sed enim vitae nulla porttitor dignissim. I build ideas through
-              curiosity, careful observation and a little experimentation.
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris
-              euismod, color and code are part of how I explore new ways to make
-              digital experiences feel thoughtful and alive.
-            </p>
+            <h1 id="portfolio-title">
+              Hi, I’m <span className="home-intro-name">{profile.name}.</span>
+              <span className="home-intro-role">{profile.role}.</span>
+            </h1>
+            <div className="home-intro-links">
+              <a href="/about">About me <DiagonalArrow /></a>
+            </div>
           </div>
-          <dl>
-            <div>
-              <dt>3</dt>
-              <dd>Years of experience</dd>
-            </div>
-            <div>
-              <dt>30+</dt>
-              <dd>Projects delivered</dd>
-            </div>
-            <div>
-              <dt>15+</dt>
-              <dd>Clients served</dd>
-            </div>
-          </dl>
         </div>
-        <Action href="/about" secondary>
-          More about me
-        </Action>
+        <a className="home-work-link" href="/work">
+          Explore projects <DiagonalArrow />
+        </a>
       </section>
+      <HomeProjects discipline={discipline} />
     </>
   );
 }
@@ -145,96 +75,56 @@ export function About() {
   ];
 
   return (
-    <>
-      <section className="shell about-overview" aria-labelledby="about-title">
-        <div className="about-intro">
-          <h1 id="about-title">About me</h1>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. I’m Nicole
-            Licyane, a Brazilian designer and creative developer drawn to the
-            space where digital craft meets new ideas.
-          </p>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. A good
-            question, a sketch and a working prototype are often where my
-            favorite projects begin.
-          </p>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Outside
-            the screen, I’m always collecting references, exploring visual
-            culture and finding unexpected connections.
-          </p>
-          {profile.resume ? (
-            <a className="action" href={profile.resume} download>
-              Download résumé <span aria-hidden="true">↓</span>
-            </a>
-          ) : (
-            <Action href="/work">See my work</Action>
-          )}
-        </div>
-        <figure className="about-portrait">
-          <img
-            src={profile.portrait || "/portrait.webp"}
-            width={758}
-            height={820}
-            className={profile.portrait ? undefined : "about-illustration"}
-            alt={
-              profile.portrait
-                ? "Portrait of Nicole Licyane"
-                : "Illustration of Nicole from her previous portfolio"
-            }
-          />
-        </figure>
-        <dl className="about-facts" aria-label="Experience at a glance">
-          <div>
-            <dt>3</dt>
-            <dd>Years of professional experience</dd>
-          </div>
-          <div>
-            <dt>30+</dt>
-            <dd>Projects delivered</dd>
-          </div>
-          <div>
-            <dt>15+</dt>
-            <dd>Clients served</dd>
-          </div>
-        </dl>
+    <article className="reading-section about-story" aria-labelledby="about-title">
+      <img
+        className="about-story-portrait"
+        src={profile.portrait || "/portrait.webp"}
+        width={758}
+        height={820}
+        alt={profile.portrait ? `Portrait of ${profile.name}` : ""}
+      />
+      <h1 className="reading-title" id="about-title">A bit about me</h1>
+      <p>
+        I’m Nicole Licyane, a Brazilian designer and creative developer. I work
+        across product design and front-end development, from early prototypes
+        to the websites and products people use.
+      </p>
+
+      <section className="about-experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">How I got here</h2>
+        {experience.map((item) => (
+          <section key={item.role}>
+            <h3>{item.role}</h3>
+            <p className="reading-meta">{item.period} · {item.place}</p>
+            <p>{item.summary}</p>
+          </section>
+        ))}
       </section>
-      <section
-        className="shell about-experience"
-        aria-labelledby="experience-title"
-      >
-        <h2 id="experience-title">
-          My experience{" "}
-          <img
-            className="editorial-star"
-            src="/star.svg?v=2"
-            width={26}
-            height={26}
-            alt=""
-          />
-        </h2>
-        <div className="about-experience-grid">
-          {experience.map((item) => (
-            <article key={item.role}>
-              <p className="about-period">{item.period}</p>
-              <div className="about-experience-role">
-                <h3>{item.role}</h3>
-                <span>{item.place}</span>
-              </div>
-              <p>{item.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="section shell toolkit">
-        <h2>Tools &amp; skills</h2>
-        <ul>
-          {tools.map((tool) => (
-            <li key={tool}>{tool}</li>
-          ))}
+
+      <dl className="about-stats" aria-label="Experience at a glance">
+        <div><dt>3</dt><dd>Years of professional experience</dd></div>
+        <div><dt>30+</dt><dd>Projects delivered</dd></div>
+        <div><dt>15+</dt><dd>Clients served</dd></div>
+      </dl>
+
+      <section aria-labelledby="toolkit-title">
+        <h2 id="toolkit-title">Tools &amp; skills</h2>
+        <ul className="about-tools">
+          {tools.map((tool) => <li key={tool}>{tool}</li>)}
         </ul>
       </section>
-    </>
+
+      <div className="reading-links">
+        <PageLink href="/work">See my work <DiagonalArrow /></PageLink>
+        <PageLink href="/contact">Get in touch <DiagonalArrow /></PageLink>
+        {profile.github && <PageLink href={profile.github}>GitHub <DiagonalArrow /></PageLink>}
+        {profile.instagram && <PageLink href={profile.instagram}>Instagram <DiagonalArrow /></PageLink>}
+        {profile.resume && (
+          <PageLink href={profile.resume} download>
+            Download résumé <span aria-hidden="true">↓</span>
+          </PageLink>
+        )}
+      </div>
+    </article>
   );
 }

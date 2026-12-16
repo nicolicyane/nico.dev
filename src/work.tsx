@@ -4,7 +4,7 @@ import {
   type CaseModule,
   type Project,
 } from "./content.js";
-import { Action, Intro } from "./layout.js";
+import { DiagonalArrow, PageLink } from "./layout.js";
 
 const number = (project: Project) =>
   String(projects.indexOf(project) + 1).padStart(2, "0");
@@ -15,19 +15,20 @@ function Cover({
   project: Project;
   priority?: boolean;
 }) {
+  const { image } = project;
   return (
     <div className={`cover cover-${project.slug}`}>
       <span className="cover-form" aria-hidden="true" />
       <span className="cover-name" aria-hidden="true">
         {project.name}
       </span>
-      {project.image && (
+      {image && (
         <img
           data-project-image
-          src={project.image.src}
-          alt={project.image.alt}
-          width={project.image.width}
-          height={project.image.height}
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
@@ -36,68 +37,104 @@ function Cover({
   );
 }
 
-function ProjectTile({
+function ProjectLink({
   project,
-  heading: Heading = "h3",
+  heading: Heading,
 }: {
   project: Project;
-  heading?: "h2" | "h3";
+  heading: "h2" | "h3";
 }) {
   return (
-    <li data-categories={project.categories.join("|")}>
-      <a
-        className="home-project"
-        data-project-card
-        href={`/work/${project.slug}`}
-      >
-        <Cover project={project} />
-        <div className="home-project-caption">
-          <div>
-            <Heading className="project-tile-title">{project.name}</Heading>
-            <p>
-              {project.role ||
-                project.draft?.role ||
-                project.categories.join(" · ")}
-            </p>
-          </div>
-          <span className="home-project-cta">
-            View project <span aria-hidden="true">↗</span>
-          </span>
+    <a className="portfolio-project" href={`/work/${project.slug}`}>
+      <div className="portfolio-project-detail">
+        <div className="portfolio-project-title">
+          <Heading>{project.name}</Heading>
+          <span>{project.categories[0]}</span>
         </div>
-      </a>
-    </li>
+        <p>{project.summary}</p>
+      </div>
+      <div className="portfolio-project-media">
+        <Cover project={project} />
+        <span className="portfolio-project-overlay" aria-hidden="true">
+          <span>See case study</span>
+        </span>
+      </div>
+    </a>
   );
 }
 
-export function HomeProjects() {
-  const selected = [
-    "joby",
-    "ghostly-studio",
-    "ec-data",
-    "bilge-insaat",
-  ].flatMap((slug) => projects.filter((project) => project.slug === slug));
+const homeDisciplines = [
+  { id: "design", label: "Design", categories: ["Product Design", "Web Design"] },
+  { id: "dev", label: "Dev", categories: ["Development"] },
+  { id: "branding", label: "Branding", categories: ["Branding"] },
+] as const satisfies ReadonlyArray<{
+  id: string;
+  label: string;
+  categories: readonly Project["categories"][number][];
+}>;
+
+function matchesDiscipline(
+  project: Project,
+  discipline: (typeof homeDisciplines)[number],
+) {
+  return discipline.categories.some((category) =>
+    project.categories.includes(category),
+  );
+}
+
+export function HomeProjects({ discipline }: { discipline?: string | null }) {
+  const active =
+    homeDisciplines.find(({ id }) => id === discipline) ?? homeDisciplines[0];
+  const ordered = [
+    ...projects.filter((project) => project.slug === "ec-data"),
+    ...projects.filter((project) => project.slug !== "ec-data"),
+  ];
+
   return (
     <section
-      className="shell home-projects home-directory"
+      className="portfolio-work"
       id="selected"
-      data-home-directory
+      data-portfolio-work
       aria-labelledby="selected-title"
     >
-      <div className="directory-stage" data-directory-stage>
-        <div className="home-projects-heading">
-          <h2 id="selected-title">
-            Diretório <sup className="selected-period">2024–26</sup>
-          </h2>
-          <Action href="/work">See all works</Action>
-        </div>
-        <ul
-          className="directory-track"
-          data-directory-track
-          tabIndex={0}
-          aria-label="Project previews"
-        >
-          {selected.map((project) => (
-            <ProjectTile key={project.slug} project={project} />
+      <div className="portfolio-tabs">
+        <h2 className="sr-only" id="selected-title">Selected work</h2>
+        <nav aria-label="Work by discipline">
+          {homeDisciplines.map(({ id, label }, index) => (
+            <a
+              key={id}
+              href={index === 0 ? "/" : `/?discipline=${id}`}
+              data-discipline={id}
+              aria-current={id === active.id ? "true" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div
+        className="portfolio-results"
+        id="project-gallery"
+        data-portfolio-scroll
+        tabIndex={0}
+        role="region"
+        aria-label="Project gallery"
+      >
+        <p className="sr-only" role="status" data-portfolio-status>
+          {active.label} projects
+        </p>
+        <ul className="portfolio-projects">
+          {ordered.map((project) => (
+            <li
+              key={project.slug}
+              data-disciplines={homeDisciplines
+                .filter((item) => matchesDiscipline(project, item))
+                .map(({ id }) => id)
+                .join(" ")}
+              hidden={!matchesDiscipline(project, active)}
+            >
+              <ProjectLink project={project} heading="h3" />
+            </li>
           ))}
         </ul>
       </div>
@@ -114,13 +151,13 @@ export function Work() {
 
   return (
     <section
-      className="shell work projects-page"
+      className="reading-section projects-page"
       aria-labelledby="projects-heading"
       data-work
     >
       <div className="projects-top">
         <div>
-          <h1 id="projects-heading" className="sr-only">
+          <h1 id="projects-heading" className="reading-title">
             Projects
           </h1>
           <p>
@@ -146,7 +183,9 @@ export function Work() {
       </p>
       <ul className="home-project-grid" data-work-panel="gallery">
         {projects.map((project) => (
-          <ProjectTile key={project.slug} project={project} heading="h2" />
+          <li key={project.slug} data-categories={project.categories.join("|")}>
+            <ProjectLink project={project} heading="h2" />
+          </li>
         ))}
       </ul>
       <div className="project-index" data-work-panel="index" hidden>
@@ -157,14 +196,14 @@ export function Work() {
             href={`/work/${project.slug}`}
           >
             <span className="meta">{number(project)}</span>
-            <strong>{project.name}</strong>
+            <span className="project-index-title">{project.name}</span>
             <span>
               {project.role || project.draft?.role || project.summary}
             </span>
             <span className="meta">
               {project.year ?? project.draft?.year ?? "—"}
             </span>
-            <span aria-hidden="true">↗</span>
+            <DiagonalArrow />
           </a>
         ))}
       </div>
@@ -239,51 +278,39 @@ export function Case({ project }: { project: Project }) {
     ["Technologies", project.draft?.technologies?.join(", ")],
   ];
   return (
-    <>
-      <Intro label={`Work / ${number(project)}`} description={project.summary}>
-        {project.name}
-        <em>.</em>
-      </Intro>
-      <div
-        className={`shell case ${project.categories.includes("Product Design") ? "case-product" : project.categories.includes("Branding") ? "case-brand" : "case-digital"}`}
-      >
-        <div className="case-meta">
-          <a href="/work">← All work</a>
-          <span className="meta">{project.categories.join(" / ")}</span>
-          {year && <span className="meta">{year}</span>}
-        </div>
-        <Cover project={project} priority />
-        {role && (
-          <Module
-            module={{ kind: "text", title: "My contribution", body: role }}
-          />
-        )}
-        {project.modules.map((module, i) => (
-          <Module key={i} module={module} />
-        ))}
-        {details.map(
-          ([title, body]) =>
-            title &&
-            body && (
-              <Module key={title} module={{ kind: "text", title, body }} />
-            ),
-        )}
+    <article className="reading-section case" aria-labelledby="case-title">
+      <header className="case-heading">
+        <h1 id="case-title" className="reading-title">{project.name}</h1>
+        <p className="reading-meta">
+          {project.categories.join(" / ")}{year ? ` · ${year}` : ""}
+        </p>
+      </header>
+      <p>{project.summary}</p>
+      <Cover project={project} priority />
+      {role && (
+        <Module module={{ kind: "text", title: "My contribution", body: role }} />
+      )}
+      {project.modules.map((module, i) => (
+        <Module key={i} module={module} />
+      ))}
+      {details.map(
+        ([title, body]) =>
+          title &&
+          body && (
+            <Module key={title} module={{ kind: "text", title, body }} />
+          ),
+      )}
+      <nav className="reading-links" aria-label="Project links">
         {project.url && (
-          <div className="case-live">
-            <Action href={project.url}>
-              {project.url.startsWith("/")
-                ? "Try the experiment"
-                : "Visit live project"}
-            </Action>
-          </div>
+          <PageLink href={project.url}>
+            {project.url.startsWith("/") ? "Try the experiment" : "Visit live project"}
+            <DiagonalArrow />
+          </PageLink>
         )}
-        <a href={`/work/${next.slug}`} className="next-project">
-          <span className="meta">Next project / {number(next)}</span>
-          <strong>
-            {next.name} <span aria-hidden="true">↗</span>
-          </strong>
-        </a>
-      </div>
-    </>
+        <PageLink href={`/work/${next.slug}`}>
+          Next: {next.name} <DiagonalArrow />
+        </PageLink>
+      </nav>
+    </article>
   );
 }

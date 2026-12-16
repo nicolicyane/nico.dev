@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1040" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="480" y1="0" x2="480" y2="1040" gradientUnits="userSpaceOnUse"><stop stop-color="#D5E8EE"/><stop offset=".55" stop-color="#AEC9D0"/><stop offset="1" stop-color="#718F91"/></linearGradient>
+    <linearGradient id="sun" x1="754" y1="60" x2="754" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE6B0"/><stop offset="1" stop-color="#E7A98F" stop-opacity="0"/></linearGradient>
+    <linearGradient id="hull" x1="468" y1="295" x2="500" y2="618" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#DCE4DF"/></linearGradient>
+    <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".55" fill="#132B31" opacity=".18"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v1040H0z"/><circle cx="754" cy="313" r="270" fill="url(#sun)"/>
+  <path d="M0 613c160-39 302-20 454 30 173 57 321 25 506-59v456H0V613Z" fill="#526C67"/>
+  <path d="M0 721c210-71 344 17 511 45 140 24 264-4 449-79v353H0V721Z" fill="#344F4E"/>
+  <path d="M0 842c187-38 327-3 493 28 184 35 304 1 467-50v220H0V842Z" fill="#263D3D"/>
+  <path d="M311 504c98-15 192-29 306-62l90-26c23-7 43 10 29 30l-53 74 152 48c25 8 23 33-3 38l-223 42-126 49c-17 6-36-4-37-22l-3-54-141-53c-27-10-24-59 9-64Z" fill="url(#hull)" stroke="#344A4A" stroke-width="5"/>
+  <path d="m346 506 300-45m-211 78 159-24m-154 83 95-19" stroke="#A5B5B0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M450 531c24-17 45-26 75-32m-91 79 46-9" stroke="#76918D" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="433" cy="601" r="12" fill="#AF7B57"/><circle cx="576" cy="575" r="11" fill="#AF7B57"/><circle cx="691" cy="544" r="10" fill="#AF7B57"/>
+  <path d="M100 720c115-32 210-30 298-3m-257 53c101-17 178-11 252 13" stroke="#A7B9A1" stroke-width="2" opacity=".45"/>
+  <path d="M61 73h98" stroke="#203536" stroke-width="2"/><text x="61" y="123" fill="#203536" font-family="Arial,sans-serif" font-size="30" letter-spacing="8">JOBY</text>
+  <text x="61" y="970" fill="#F5F1E5" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">FLIGHT / FORM / FUTURE</text>
+  <path fill="url(#grain)" d="M0 0h960v1040H0z" opacity=".3"/>
+</svg>

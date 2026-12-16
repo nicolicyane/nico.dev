@@ -46,6 +46,7 @@ export type Project = {
   year?: number;
   url?: string;
   image?: { src: string; alt: string; width: number; height: number };
+  preview?: { src: string; alt: string; width: number; height: number };
   modules: CaseModule[];
   draft?: {
     year?: number;
@@ -73,6 +74,12 @@ export const projects: Project[] = [
       width: 1100,
       height: 690,
     },
+    preview: {
+      src: "/projects/mockup-joby.svg",
+      alt: "Temporary illustrative mockup inspired by Joby’s electric aircraft work",
+      width: 960,
+      height: 1040,
+    },
     modules: [
       {
         kind: "text",
@@ -94,6 +101,12 @@ export const projects: Project[] = [
       alt: "Ghostly’s homepage with white type and a blue call to action",
       width: 1100,
       height: 690,
+    },
+    preview: {
+      src: "/projects/mockup-ghostly-studio.svg",
+      alt: "Temporary illustrative mockup for a dark, editorial creative studio",
+      width: 960,
+      height: 1040,
     },
     modules: [
       {
@@ -143,6 +156,12 @@ export const projects: Project[] = [
       alt: "Bilge İnşaat’s homepage featuring one of its residential developments",
       width: 1100,
       height: 690,
+    },
+    preview: {
+      src: "/projects/mockup-bilge-insaat.svg",
+      alt: "Temporary illustrative architectural mockup inspired by Bilge İnşaat",
+      width: 960,
+      height: 1040,
     },
     modules: [
       {
@@ -195,6 +214,12 @@ export const projects: Project[] = [
       alt: "Still from the EC Data project preview in Nicole’s original portfolio",
       width: 1100,
       height: 678,
+    },
+    preview: {
+      src: "/projects/mockup-ec-data.svg",
+      alt: "Temporary illustrative mockup of a clean data dashboard",
+      width: 960,
+      height: 1040,
     },
     modules: [],
     draft: {},

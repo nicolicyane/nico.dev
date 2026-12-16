@@ -29,9 +29,9 @@ This project uses a small Node.js server rather than Next.js. The included `verc
 
 ## Design and interaction
 
-The current visual direction follows the free Asher Vale template by Asad Khaleel. It uses the existing local portfolio content in a light layout with a central portrait, an animated name, a compact menu, a pinned horizontal directory on Home and a two-column gallery on Work. The title loops continuously, pauses on keyboard focus and stays still with reduced motion. [Asher Vale template](https://www.framer.com/marketplace/templates/asher-vale/)
+Home keeps the introduction fixed beside an independently scrolling gallery. Design, Dev and Branding sit in a fixed bar above the project list. On narrow screens the introduction moves above the category bar. Category links work without JavaScript and can be opened directly with the `discipline` URL parameter. Work offers a separate archive with Gallery and Index views.
 
-React renders complete HTML on the server, with browser JavaScript for the archive, local time and inquiry feedback. CSS handles layout and motion. The development environment could install the current React and TypeScript versions from its cache. The npm registry was unavailable and the cache had only Next.js 12, so the app uses a lightweight Node server. Zod validates the server-side schema.
+About, project cases and Contact use a centered reading column with back navigation. The archive uses the same project cards as Home, with extra width for its grid and index. React renders complete HTML on the server, with browser JavaScript for category selection, archive controls and inquiry feedback. CSS handles layout and motion. Zod validates the server-side schema.
 
 ## Update content
 
@@ -46,7 +46,7 @@ React renders complete HTML on the server, with browser JavaScript for the archi
 
 Add a project to `projects` and give it a unique slug and at least one category. The project page, related links, filters, metadata and sitemap derive from that record. Use `modules` to arrange text, facts and images in the order the case needs. Optional `draft` fields cover context, contribution, process, technical approach, technologies, outcomes and year. Empty fields are omitted from the rendered case. Store approved assets in `public/projects/`, with useful alternative text and intrinsic dimensions.
 
-The Home skills use Matter.js 0.20.0 for low-gravity drag and drop, including collisions between labels and the field edges. The MIT-licensed browser build is served locally from `public/vendor/` and loaded only on Home. With reduced motion, the skills stay in a static list.
+Home groups projects by their existing categories. Design includes Product Design and Web Design. Projects spanning disciplines can appear under multiple links. The gallery uses project imagery when available and typographic covers otherwise.
 
 Manrope is the site-wide font. The Latin and extended Latin WOFF2 files are served locally under the SIL Open Font License included in `public/fonts/`.
 

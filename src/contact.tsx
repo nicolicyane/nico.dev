@@ -65,24 +65,10 @@ export function Contact({ feedback }: { feedback?: InquiryFeedback }) {
     </label>
   );
   return (
-    <section className="shell contact-layout" aria-labelledby="contact-heading">
+    <section className="reading-section contact-layout" aria-labelledby="contact-heading">
       <div className="contact-intro">
-        <h1 id="contact-heading">
-          Have something in mind? Tell me what you’re working on, what you’d
-          like to make, and where I can help bring it to life.
-        </h1>
-        <img
-          className={`contact-portrait${profile.portrait ? "" : " contact-illustration"}`}
-          src={profile.portrait || "/portrait.webp"}
-          alt={
-            profile.portrait
-              ? "Nicole Licyane"
-              : "Illustrated portrait of Nicole Licyane"
-          }
-          width={758}
-          height={820}
-          decoding="async"
-        />
+        <h1 className="reading-title" id="contact-heading">Start a project</h1>
+        <p>Tell me what you’re working on and where I can help.</p>
       </div>
       <form
         className="inquiry"

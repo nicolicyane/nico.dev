@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1040" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="480" y1="0" x2="480" y2="794" gradientUnits="userSpaceOnUse"><stop stop-color="#D9E1DC"/><stop offset="1" stop-color="#EEE8DB"/></linearGradient>
+    <linearGradient id="stone" x1="479" y1="363" x2="479" y2="884" gradientUnits="userSpaceOnUse"><stop stop-color="#D7CBB5"/><stop offset="1" stop-color="#A99C86"/></linearGradient>
+    <linearGradient id="glass" x1="588" y1="400" x2="588" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#71857F"/><stop offset="1" stop-color="#374D4A"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v1040H0z"/>
+  <circle cx="771" cy="215" r="117" fill="#F0C990" opacity=".54"/>
+  <path d="M0 538c112-80 216-78 332-35 120 45 239 17 355-24 97-35 180-27 273 9v226H0V538Z" fill="#A8B0A2"/>
+  <path d="M0 626c144-57 243-46 346 2 108 51 214 55 333 4 100-43 187-46 281-10v178H0V626Z" fill="#77867A"/>
+  <path d="M141 833V489l102-100 126 57v387H141Z" fill="#C6B99F"/>
+  <path d="M369 833V365l186-76 187 95v449H369Z" fill="url(#stone)"/>
+  <path d="M369 365 555 289l187 95-187 76-186-95Z" fill="#E7DDC9"/>
+  <path d="M426 412v421m84-456v456m85-422v422m85-387v387" stroke="#8B7D68" stroke-width="3" opacity=".55"/>
+  <path d="M388 490h337M388 574h337M388 658h337M388 742h337" stroke="#8B7D68" stroke-width="3" opacity=".55"/>
+  <path d="M459 494h45v53h-45zm84 0h45v53h-45zm84 0h45v53h-45zm-168 84h45v53h-45zm84 0h45v53h-45zm84 0h45v53h-45zm-168 84h45v53h-45zm84 0h45v53h-45zm84 0h45v53h-45z" fill="url(#glass)"/>
+  <path d="M557 760h112v73H557z" fill="#374B45"/>
+  <path d="M78 834c86-36 158-28 229 0m-269 40c114-26 193-15 269 10" stroke="#526953" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <path d="M58 68h844" stroke="#434A42" stroke-opacity=".38"/><text x="60" y="121" fill="#343B34" font-family="Arial,sans-serif" font-size="22" font-weight="500" letter-spacing="7">BILGE İNŞAAT</text>
+  <text x="62" y="967" fill="#F3EEE4" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">SPACE / MATERIAL / PLACE</text>
+</svg>

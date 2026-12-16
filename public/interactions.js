@@ -1,95 +1,5 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const cursor = document.querySelector("[data-custom-cursor]");
-
-if (cursor) {
-  const root = document.documentElement;
-  const interactive =
-    "a[href], button:not(:disabled), summary, input[type=checkbox]:not(:disabled), select:not(:disabled)";
-  const native =
-    "input:not([type=checkbox]), textarea, [contenteditable=true], [data-native-cursor]";
-  let frame = 0;
-  let point;
-
-  const hide = () => {
-    point = undefined;
-    root.classList.remove("custom-cursor-active");
-  };
-
-  function update() {
-    frame = 0;
-    if (!point) return;
-    const { clientX, clientY, target } = point;
-    if (target.closest(native)) {
-      hide();
-      return;
-    }
-    const link = target.closest("a[href]");
-    const control =
-      target.closest(interactive) ||
-      target
-        .closest("label")
-        ?.control?.matches("input[type=checkbox]:not(:disabled)");
-    const project = link?.hasAttribute("data-project-card");
-    const x = project
-      ? Math.max(67, Math.min(window.innerWidth - 67, clientX))
-      : clientX;
-    const y = project
-      ? Math.max(25, Math.min(window.innerHeight - 25, clientY))
-      : clientY;
-    cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    const state = project
-      ? "project"
-      : link
-        ? "link"
-        : control
-          ? "control"
-          : "default";
-    if (cursor.dataset.state !== state) cursor.dataset.state = state;
-    if (!root.classList.contains("custom-cursor-active"))
-      root.classList.add("custom-cursor-active");
-  }
-
-  document.addEventListener(
-    "pointermove",
-    (event) => {
-      if (event.pointerType !== "mouse") {
-        hide();
-        return;
-      }
-      if (typeof event.target?.closest !== "function") return;
-      point = event;
-      if (!frame) frame = requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
-
-  document.documentElement.addEventListener("pointerleave", hide);
-  document.addEventListener(
-    "pointerdown",
-    (event) => {
-      if (event.pointerType !== "mouse") hide();
-    },
-    { passive: true },
-  );
-  window.addEventListener("blur", hide);
-}
-
-for (const clock of document.querySelectorAll("[data-clock]")) {
-  const format = new Intl.DateTimeFormat("en-GB", {
-    timeZone: clock.dataset.timeZone,
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  const tick = () => {
-    const now = new Date();
-    clock.textContent = format.format(now);
-    clock.dateTime = now.toISOString();
-  };
-  tick();
-  setInterval(tick, 15_000);
-}
-
 for (const image of document.querySelectorAll("[data-project-image]")) {
   const useCover = () => {
     image.hidden = true;
@@ -248,146 +158,48 @@ if (inquiry) {
   });
 }
 
-for (const menu of document.querySelectorAll("[data-site-menu]")) {
-  const trigger = menu.parentElement.querySelector("[data-menu-open]");
-  if (typeof menu.showModal !== "function") continue;
-  trigger.hidden = false;
-  let closeTimer = 0;
-  let closing = false;
-  const panel = menu.querySelector(".menu-panel");
+const portfolio = document.querySelector("[data-portfolio-work]");
 
-  function alignToggle() {
-    const rect = trigger.getBoundingClientRect();
-    menu.style.setProperty("--menu-toggle-x", `${rect.left}px`);
-    menu.style.setProperty("--menu-toggle-y", `${rect.top}px`);
+if (portfolio) {
+  const links = [...portfolio.querySelectorAll("[data-discipline]")];
+  const projects = portfolio.querySelectorAll("[data-disciplines]");
+  const status = portfolio.querySelector("[data-portfolio-status]");
+  const scrollPanel = portfolio.querySelector("[data-portfolio-scroll]");
+
+  const renderDiscipline = () => {
+    const discipline = new URL(location.href).searchParams.get("discipline");
+    const active =
+      links.find((link) => link.dataset.discipline === discipline) ?? links[0];
+    for (const link of links) {
+      if (link === active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    let count = 0;
+    for (const project of projects) {
+      project.hidden = !project.dataset.disciplines
+        .split(" ")
+        .includes(active.dataset.discipline);
+      if (!project.hidden) count += 1;
+    }
+    status.textContent = `${count} ${count === 1 ? "project" : "projects"}`;
+    scrollPanel.scrollTop = 0;
+  };
+
+  for (const link of links) {
+    link.addEventListener("click", (event) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null, "", link.href);
+      renderDiscipline();
+    });
   }
-
-  function dismiss() {
-    if (!menu.open || closing) return;
-    closing = true;
-    menu.removeAttribute("data-visible");
-    if (reducedMotion.matches) menu.close();
-    else closeTimer = window.setTimeout(() => menu.close(), 360);
-  }
-
-  trigger.addEventListener("click", () => {
-    if (menu.open) return;
-    alignToggle();
-    document.documentElement.classList.remove("custom-cursor-active");
-    if (cursor) menu.append(cursor);
-    menu.showModal();
-    trigger.setAttribute("aria-expanded", "true");
-    if (reducedMotion.matches) menu.setAttribute("data-visible", "");
-    else
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          if (menu.open && !closing) menu.setAttribute("data-visible", "");
-        }),
-      );
-  });
-  menu.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    dismiss();
-  });
-  for (const closer of menu.querySelectorAll("[data-menu-dismiss]")) {
-    closer.addEventListener("click", dismiss);
-  }
-  panel.addEventListener("transitionend", (event) => {
-    if (closing && event.target === panel && event.propertyName === "transform")
-      menu.close();
-  });
-  window.addEventListener("resize", () => {
-    if (menu.open) alignToggle();
-  });
-  menu.addEventListener("close", () => {
-    window.clearTimeout(closeTimer);
-    closing = false;
-    menu.removeAttribute("data-visible");
-    document.documentElement.classList.remove("custom-cursor-active");
-    if (cursor) document.body.append(cursor);
-    trigger.setAttribute("aria-expanded", "false");
-    trigger.focus({ preventScroll: true });
-  });
-}
-
-for (const directory of document.querySelectorAll("[data-home-directory]")) {
-  const stage = directory.querySelector("[data-directory-stage]");
-  const track = directory.querySelector("[data-directory-track]");
-  const header = document.querySelector(".portfolio-header");
-  let frame = 0;
-  let distance = 0;
-  let inset = 0;
-  let pinned = false;
-
-  function progress() {
-    return Math.max(
-      0,
-      Math.min(distance, inset - directory.getBoundingClientRect().top),
-    );
-  }
-
-  function sync() {
-    frame = 0;
-    if (pinned) track.scrollLeft = progress();
-  }
-
-  function measure() {
-    inset = header.offsetHeight;
-    distance = track.scrollWidth - track.clientWidth;
-    pinned =
-      !reducedMotion.matches &&
-      distance > 1;
-    directory.classList.toggle("directory-pinned", pinned);
-    directory.style.setProperty("--directory-offset", `${inset}px`);
-    directory.style.setProperty(
-      "--directory-travel",
-      pinned ? `${distance}px` : "0px",
-    );
-    sync();
-  }
-
-  function goTo(offset, behavior) {
-    const distanceY = directory.getBoundingClientRect().top - inset;
-    const left = Math.max(0, Math.min(distance, offset));
-    window.scrollTo({ top: window.scrollY + distanceY + left, behavior });
-  }
-
-  track.addEventListener("keydown", (event) => {
-    if (
-      !pinned ||
-      event.target !== track ||
-      !["ArrowLeft", "ArrowRight"].includes(event.key)
-    )
-      return;
-    event.preventDefault();
-    const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
-    goTo(
-      progress() + (event.key === "ArrowRight" ? stride : -stride),
-      "smooth",
-    );
-  });
-
-  track.addEventListener("focusin", (event) => {
-    const card = event.target.closest("[data-project-card]");
-    if (!pinned || !card) return;
-    const rect = card.getBoundingClientRect();
-    const left =
-      track.scrollLeft + rect.left - track.getBoundingClientRect().left;
-    const offset = progress();
-    if (left < offset || left + rect.width > offset + track.clientWidth)
-      goTo(left, "instant");
-  });
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (pinned && !frame) frame = requestAnimationFrame(sync);
-    },
-    { passive: true },
-  );
-  window.addEventListener("resize", measure);
-  reducedMotion.addEventListener("change", measure);
-  if ("ResizeObserver" in window)
-    new window.ResizeObserver(measure).observe(stage);
-  measure();
+  window.addEventListener("popstate", renderDiscipline);
 }

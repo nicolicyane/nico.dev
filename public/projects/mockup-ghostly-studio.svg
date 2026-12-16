@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1040" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="901" y1="62" x2="103" y2="1003" gradientUnits="userSpaceOnUse"><stop stop-color="#343438"/><stop offset="1" stop-color="#111112"/></linearGradient>
+    <linearGradient id="orb" x1="590" y1="172" x2="867" y2="664" gradientUnits="userSpaceOnUse"><stop stop-color="#F8C5C5"/><stop offset=".55" stop-color="#ED8F73"/><stop offset="1" stop-color="#A54338"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" stroke="#fff" stroke-opacity=".06"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v1040H0z"/><path fill="url(#grid)" d="M0 0h960v1040H0z"/>
+  <circle cx="710" cy="403" r="253" fill="url(#orb)"/>
+  <path d="M610 379c0-83 53-145 118-145s118 62 118 145v152c0 40-26 69-61 69-27 0-45-15-57-37-12 22-30 37-57 37-35 0-61-29-61-69V379Z" fill="#F8ECE5"/>
+  <ellipse cx="685" cy="387" rx="14" ry="22" fill="#222124"/><ellipse cx="771" cy="387" rx="14" ry="22" fill="#222124"/>
+  <path d="M704 446c15 12 31 12 46 0" stroke="#222124" stroke-width="7" stroke-linecap="round"/>
+  <path d="M56 66h848" stroke="#D5D1CA" stroke-opacity=".35"/>
+  <text x="58" y="115" fill="#F5F1EB" font-family="Arial,sans-serif" font-size="24" font-weight="600" letter-spacing="-1">GHOSTLY</text>
+  <text x="785" y="115" fill="#F5F1EB" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">CREATIVE STUDIO</text>
+  <text x="62" y="427" fill="#F5F1EB" font-family="Arial,sans-serif" font-size="88" font-weight="500" letter-spacing="-7">Ideas</text>
+  <text x="62" y="519" fill="#F5F1EB" font-family="Arial,sans-serif" font-size="88" font-weight="500" letter-spacing="-7">in motion.</text>
+  <path d="M64 576h175" stroke="#F18D74" stroke-width="4"/>
+  <text x="64" y="627" fill="#BBB7B3" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">STORIES / CULTURE / FORM</text>
+  <circle cx="830" cy="907" r="42" fill="#F1C95B"/><path d="M814 908h31m-11-11 11 11-11 11" stroke="#252326" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

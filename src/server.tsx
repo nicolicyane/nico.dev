@@ -53,7 +53,11 @@ function send(
   res.end(body);
 }
 
-export function renderPage(path: string, feedback?: InquiryFeedback) {
+export function renderPage(
+  path: string,
+  feedback?: InquiryFeedback,
+  discipline?: string | null,
+) {
   const route = Object.hasOwn(routes, path)
     ? routes[path as keyof typeof routes]
     : undefined;
@@ -74,7 +78,11 @@ export function renderPage(path: string, feedback?: InquiryFeedback) {
           : undefined
       }
     >
-      {project ? <Case project={project} /> : <View feedback={feedback} />}
+      {project ? (
+        <Case project={project} />
+      ) : (
+        <View feedback={feedback} discipline={discipline} />
+      )}
     </Document>
   );
   return {
@@ -83,8 +91,13 @@ export function renderPage(path: string, feedback?: InquiryFeedback) {
   };
 }
 
-function page(res: ServerResponse, path: string, feedback?: InquiryFeedback) {
-  const { status, html } = renderPage(path, feedback);
+function page(
+  res: ServerResponse,
+  path: string,
+  feedback?: InquiryFeedback,
+  discipline?: string | null,
+) {
+  const { status, html } = renderPage(path, feedback, discipline);
   send(res, status, "text/html; charset=utf-8", html);
 }
 
@@ -104,9 +117,8 @@ export const server = createServer(
       "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
     );
     try {
-      const path =
-        new URL(req.url || "/", profile.origin).pathname.replace(/\/+$/, "") ||
-        "/";
+      const url = new URL(req.url || "/", profile.origin);
+      const path = url.pathname.replace(/\/+$/, "") || "/";
       if (req.method === "POST" && path === "/api/contact") {
         const result = await submitInquiry(req, new URL(profile.origin).origin);
         res.setHeader("Cache-Control", "no-store");
@@ -167,7 +179,7 @@ export const server = createServer(
           return;
         }
       }
-      page(res, path);
+      page(res, path, undefined, url.searchParams.get("discipline"));
     } catch (error) {
       console.error(error instanceof Error ? error.name : "Request error");
       if (!res.headersSent)
