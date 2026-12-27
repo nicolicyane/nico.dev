@@ -25,7 +25,7 @@ export function Home({ discipline }: { discipline?: string | null }) {
           />
           <div>
             <h1 id="portfolio-title">
-              Hi, I’m <span className="home-intro-name">{profile.name}.</span>
+              <span className="home-intro-name">Hi, I’m {profile.name}.</span>
               <span className="home-intro-role">{profile.role}.</span>
             </h1>
             <div className="home-intro-links">
@@ -33,8 +33,9 @@ export function Home({ discipline }: { discipline?: string | null }) {
             </div>
           </div>
         </div>
-        <a className="home-work-link" href="/work">
-          Explore projects <DiagonalArrow />
+        <a className="home-inquiry-link" href="/contact">
+          <span>Got a project?</span>
+          Get in touch <DiagonalArrow />
         </a>
       </section>
       <HomeProjects discipline={discipline} />
@@ -43,37 +44,6 @@ export function Home({ discipline }: { discipline?: string | null }) {
 }
 
 export function About() {
-  const experience = [
-    {
-      period: "High school",
-      role: "Systems Development",
-      place: "Technical program",
-      summary:
-        "At 14, I began studying systems development. Building school projects introduced me to UI/UX and made Figma part of how I thought through an interface.",
-    },
-    {
-      period: "Early projects",
-      role: "Prototyping & hackathons",
-      place: "Innovation competitions",
-      summary:
-        "At 15, I won first place in an innovation competition with an app prototype. I later became a South American finalist in the Uber Hackathon.",
-    },
-    {
-      period: "From December 2023",
-      role: "App Development Intern",
-      place: "Intelbras",
-      summary:
-        "I worked on the app development team and deepened my front-end skills with Next.js. I was later admitted to Computer Science at UDESC with the top ranking.",
-    },
-    {
-      period: "Independent work",
-      role: "Co-founder & Designer",
-      place: "Digital agency",
-      summary:
-        "Freelancing grew into an agency I co-founded. I led two designers and one developer and stayed hands-on in design and implementation for international clients.",
-    },
-  ];
-
   return (
     <article className="reading-section about-story" aria-labelledby="about-title">
       <img
@@ -85,21 +55,70 @@ export function About() {
       />
       <h1 className="reading-title" id="about-title">A bit about me</h1>
       <p>
-        I’m Nicole Licyane, a Brazilian designer and creative developer. I work
-        across product design and front-end development, from early prototypes
-        to the websites and products people use.
+        I’m a Brazilian product designer and developer, and my path into
+        technology started early.
+      </p>
+      <p>
+        At 14, I joined a technical program in systems development during high
+        school. That’s where I had my first contact with product building and
+        was introduced to UI/UX design. When I discovered Figma, it quickly
+        became central to how I approached everything I built, even simple
+        school projects, where I focused on structure, clarity, and visual
+        quality.
+      </p>
+      <p>
+        During that time, I stayed involved in different activities, from
+        extracurricular courses in administration and telecommunications to
+        part-time work and participation in hackathons and competitions. At
+        15, I won first place in an innovation competition by designing a full
+        app prototype, and later became a South America finalist in the Uber
+        Hackathon.
+      </p>
+      <p>
+        My first professional experience came soon after, as an intern in the
+        app development team at Intelbras. There, I strengthened both my
+        design and development skills, especially with Next.js, and gained a
+        clearer understanding of how real products are built.
+      </p>
+      <p>
+        I was later accepted in first place for computer science at UDESC,
+        while also starting to freelance as a designer and developer in search
+        of financial independence. What began as small projects quickly grew
+        into my own agency, where I led a small team while staying hands-on
+        with design and development.
+      </p>
+      <p>
+        This experience shaped how I think about products - not just from a
+        design perspective, but also from a business and decision-making
+        standpoint.
+      </p>
+      <p>
+        After some time balancing both university and the agency, I decided to
+        fully commit to the business. Over the past two years, I’ve worked
+        with international clients and had the opportunity to travel, which
+        expanded both my professional and personal perspective.
+      </p>
+      <p>
+        Now, I’m looking for a new opportunity to keep growing, especially by
+        working closely with a team, exchanging knowledge, and contributing to
+        the evolution of a product over time.
+      </p>
+      <p>
+        I value thoughtful work, clear communication, and building things that
+        are both functional and well-designed.
+      </p>
+      <p>
+        I really appreciate you reading all of this, thanks!
       </p>
 
-      <section className="about-experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">How I got here</h2>
-        {experience.map((item) => (
-          <section key={item.role}>
-            <h3>{item.role}</h3>
-            <p className="reading-meta">{item.period} · {item.place}</p>
-            <p>{item.summary}</p>
-          </section>
-        ))}
-      </section>
+      <div className="story-photos" aria-hidden="true">
+        <img src="/about/1.png" width={840} height={1024} alt="" loading="lazy" />
+        <img src="/about/2.png" width={512} height={452} alt="" loading="lazy" />
+        <img src="/about/3.png" width={512} height={413} alt="" loading="lazy" />
+        <img src="/about/4.png" width={887} height={1024} alt="" loading="lazy" />
+        <img src="/about/5.png" width={967} height={1024} alt="" loading="lazy" />
+        <img src="/about/6.jpg" width={768} height={1024} alt="" loading="lazy" />
+      </div>
 
       <dl className="about-stats" aria-label="Experience at a glance">
         <div><dt>3</dt><dd>Years of professional experience</dd></div>
@@ -109,13 +128,18 @@ export function About() {
 
       <section aria-labelledby="toolkit-title">
         <h2 id="toolkit-title">Tools &amp; skills</h2>
-        <ul className="about-tools">
-          {tools.map((tool) => <li key={tool}>{tool}</li>)}
-        </ul>
+        <dl className="about-tools">
+          {Object.entries(tools).map(([category, skills]) => (
+            <div key={category}>
+              <dt>{category}: </dt>
+              <dd>{skills.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <div className="reading-links">
-        <PageLink href="/work">See my work <DiagonalArrow /></PageLink>
+        <PageLink href="/">See my work <DiagonalArrow /></PageLink>
         <PageLink href="/contact">Get in touch <DiagonalArrow /></PageLink>
         {profile.github && <PageLink href={profile.github}>GitHub <DiagonalArrow /></PageLink>}
         {profile.instagram && <PageLink href={profile.instagram}>Instagram <DiagonalArrow /></PageLink>}

@@ -1,13 +1,10 @@
 import {
-  categories,
   projects,
   type CaseModule,
   type Project,
 } from "./content.js";
 import { DiagonalArrow, PageLink } from "./layout.js";
 
-const number = (project: Project) =>
-  String(projects.indexOf(project) + 1).padStart(2, "0");
 function Cover({
   project,
   priority = false,
@@ -37,26 +34,31 @@ function Cover({
   );
 }
 
-function ProjectLink({
-  project,
-  heading: Heading,
-}: {
-  project: Project;
-  heading: "h2" | "h3";
-}) {
+function ProjectLink({ project }: { project: Project }) {
   return (
     <a className="portfolio-project" href={`/work/${project.slug}`}>
       <div className="portfolio-project-detail">
         <div className="portfolio-project-title">
-          <Heading>{project.name}</Heading>
-          <span>{project.categories[0]}</span>
+          <h3>{project.name}</h3>
+          <span className="project-categories">
+            {project.categories.map((category) => (
+              <span key={category}>{category}</span>
+            ))}
+          </span>
         </div>
         <p>{project.summary}</p>
       </div>
       <div className="portfolio-project-media">
         <Cover project={project} />
         <span className="portfolio-project-overlay" aria-hidden="true">
-          <span>See case study</span>
+          <span>
+            See case study
+            <span className="case-arrow">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                <path d="M4 16 16 4M4 4h12v12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </span>
         </span>
       </div>
     </a>
@@ -65,7 +67,7 @@ function ProjectLink({
 
 const homeDisciplines = [
   { id: "design", label: "Design", categories: ["Product Design", "Web Design"] },
-  { id: "dev", label: "Dev", categories: ["Development"] },
+  { id: "dev", label: "Dev", categories: ["Dev"] },
   { id: "branding", label: "Branding", categories: ["Branding"] },
 ] as const satisfies ReadonlyArray<{
   id: string;
@@ -133,94 +135,10 @@ export function HomeProjects({ discipline }: { discipline?: string | null }) {
                 .join(" ")}
               hidden={!matchesDiscipline(project, active)}
             >
-              <ProjectLink project={project} heading="h3" />
+              <ProjectLink project={project} />
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function Work() {
-  const filters = categories.filter(
-    (category) =>
-      category === "All Work" ||
-      projects.some((project) => project.categories.includes(category)),
-  );
-
-  return (
-    <section
-      className="reading-section projects-page"
-      aria-labelledby="projects-heading"
-      data-work
-    >
-      <div className="projects-top">
-        <div>
-          <h1 id="projects-heading" className="reading-title">
-            Projects
-          </h1>
-          <p>
-            A selection of digital products, websites and visual identities I’ve
-            helped bring to life.
-          </p>
-        </div>
-        <div className="filters" role="group" aria-label="Filter projects">
-          {filters.map((category) => (
-            <button
-              key={category}
-              type="button"
-              data-filter={category}
-              aria-pressed={category === "All Work"}
-            >
-              {category === "All Work" ? "All" : category}
-            </button>
-          ))}
-        </div>
-      </div>
-      <p className="sr-only" role="status" data-work-count>
-        {projects.length} projects
-      </p>
-      <ul className="home-project-grid" data-work-panel="gallery">
-        {projects.map((project) => (
-          <li key={project.slug} data-categories={project.categories.join("|")}>
-            <ProjectLink project={project} heading="h2" />
-          </li>
-        ))}
-      </ul>
-      <div className="project-index" data-work-panel="index" hidden>
-        {projects.map((project) => (
-          <a
-            key={project.slug}
-            data-categories={project.categories.join("|")}
-            href={`/work/${project.slug}`}
-          >
-            <span className="meta">{number(project)}</span>
-            <span className="project-index-title">{project.name}</span>
-            <span>
-              {project.role || project.draft?.role || project.summary}
-            </span>
-            <span className="meta">
-              {project.year ?? project.draft?.year ?? "—"}
-            </span>
-            <DiagonalArrow />
-          </a>
-        ))}
-      </div>
-      <div data-empty hidden className="empty">
-        <p>No projects in this category yet.</p>
-      </div>
-      <div
-        className="views projects-views"
-        role="group"
-        aria-label="Project view"
-      >
-        <button type="button" data-view="gallery" aria-pressed="true">
-          Gallery
-        </button>
-        <button type="button" data-view="index" aria-pressed="false">
-          Index
-        </button>
       </div>
     </section>
   );

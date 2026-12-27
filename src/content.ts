@@ -16,15 +16,7 @@ export const profile = {
     process.env.SITE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`,
 };
 
-export const categories = [
-  "All Work",
-  "Product Design",
-  "Web Design",
-  "Development",
-  "Branding",
-  "Experiments",
-] as const;
-type Category = Exclude<(typeof categories)[number], "All Work">;
+type Category = "Product Design" | "Web Design" | "Dev" | "Branding";
 export type CaseModule =
   | { kind: "text"; title: string; body: string }
   | {
@@ -63,7 +55,7 @@ export const projects: Project[] = [
   {
     slug: "joby",
     name: "Joby",
-    categories: ["Development"],
+    categories: ["Dev"],
     role: "Web Development",
     summary:
       "Web development for the Tinywins × Joby Aviation digital case study.",
@@ -92,8 +84,8 @@ export const projects: Project[] = [
   {
     slug: "ghostly-studio",
     name: "Ghostly Studio",
-    categories: ["Web Design", "Development"],
-    role: "Web Design & Development",
+    categories: ["Web Design", "Dev", "Branding"],
+    role: "Branding, Web Design & Development",
     summary: "A Framer site for an independent content and advertising studio.",
     url: "https://ghostlystudio.framer.website/",
     image: {
@@ -124,8 +116,8 @@ export const projects: Project[] = [
   {
     slug: "orchid-beauty",
     name: "Orchid Beauty",
-    categories: ["Web Design", "Development"],
-    role: "Web Design & Development",
+    categories: ["Web Design", "Dev", "Branding"],
+    role: "Branding, Web Design & Development",
     summary: "A Framer website template for an aesthetics practice.",
     url: "https://orchidbeauty.framer.website/",
     image: {
@@ -146,10 +138,10 @@ export const projects: Project[] = [
   {
     slug: "bilge-insaat",
     name: "Bilge İnşaat",
-    categories: ["Branding", "Web Design", "Development"],
-    role: "Visual Identity, Web Design & Development",
+    categories: ["Web Design", "Dev"],
+    role: "Web Design & Development",
     summary:
-      "A visual identity and website for a Turkish architecture and construction company.",
+      "A website for a Turkish architecture and construction company.",
     url: "https://www.bilgeinsaat.com/",
     image: {
       src: "/projects/bilge-insaat.webp",
@@ -175,9 +167,9 @@ export const projects: Project[] = [
   {
     slug: "inscend-ai",
     name: "Inscend AI",
-    categories: ["Development"],
-    role: "Framer Development, Website Rebuild & Implementation",
-    summary: "Website rebuild and implementation in Framer.",
+    categories: ["Web Design", "Dev"],
+    role: "Web Design & Framer Development",
+    summary: "Website redesign and implementation in Framer.",
     modules: [
       {
         kind: "facts",
@@ -188,18 +180,33 @@ export const projects: Project[] = [
     draft: {},
   },
   {
+    slug: "brimtech",
+    name: "Brimtech",
+    categories: ["Dev"],
+    role: "Framer Development",
+    summary: "A Framer website for a software engineering team.",
+    url: "https://brimtech.framer.website/",
+    image: {
+      src: "/projects/brimtech.webp",
+      alt: "Brimtech’s dark homepage with a radial pattern around the headline",
+      width: 1440,
+      height: 910,
+    },
+    modules: [],
+  },
+  {
     slug: "veloz",
     name: "Veloz",
-    categories: ["Product Design"],
-    summary: "Product design project.",
+    categories: ["Dev"],
+    summary: "Development project.",
     modules: [],
     draft: {},
   },
   {
     slug: "mygoo",
     name: "MyGoo",
-    categories: ["Product Design"],
-    summary: "Product design for an MVP.",
+    categories: ["Branding"],
+    summary: "Branding for an MVP.",
     modules: [],
     draft: {},
   },
@@ -226,14 +233,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const tools = [
-  "Figma",
-  "Framer",
-  "React",
-  "Next.js",
-  "TypeScript",
-  "AI-assisted development",
-  "Prototyping",
-  "Design Systems",
-  "Responsive Design",
-];
+export const tools = {
+  Design: ["Figma", "Framer", "Prototyping", "Design Systems", "Responsive Design"],
+  Programming: ["TypeScript", "React", "Next.js", "AI-assisted development"],
+  "Soft Skills": ["Communication", "Collaboration", "Leadership", "Decision Making"],
+};

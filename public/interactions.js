@@ -1,5 +1,48 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+const template = document.querySelector(".portfolio-project-overlay");
+if (template) {
+  // Keep one cursor alive across card boundaries so transitions can reverse.
+  const cursor = template.cloneNode(true);
+  cursor.className = "portfolio-project-overlay project-cursor";
+  document.body.append(cursor);
+  const mouse = matchMedia("(hover: hover) and (pointer: fine) and (forced-colors: none)");
+  let current = null;
+
+  const hide = () => {
+    current = null;
+    cursor.classList.remove("is-open");
+    document.documentElement.classList.remove("has-project-cursor");
+  };
+  const move = (event) => {
+    if (event.pointerType !== "mouse" || !mouse.matches || reducedMotion.matches) {
+      hide();
+      return;
+    }
+    cursor.style.setProperty("--x", event.clientX + "px");
+    cursor.style.setProperty("--y", event.clientY + "px");
+    document.documentElement.classList.add("has-project-cursor");
+    const media = event.target.closest(".portfolio-project-media");
+    if (media === current) return;
+    current = media;
+    if (media) {
+      const button = cursor.firstElementChild;
+      cursor.style.setProperty("--button-width", button.offsetWidth + "px");
+      cursor.style.setProperty("--button-height", button.offsetHeight + "px");
+      const label = media.querySelector(".portfolio-project-overlay");
+      cursor.style.setProperty("--tint", window.getComputedStyle(label).getPropertyValue("--tint"));
+    }
+    cursor.classList.toggle("is-open", Boolean(media));
+  };
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerover", move);
+  document.documentElement.addEventListener("pointerleave", hide);
+  document.addEventListener("pointercancel", hide);
+  window.addEventListener("blur", hide);
+  reducedMotion.addEventListener("change", hide);
+  mouse.addEventListener("change", hide);
+}
+
 for (const image of document.querySelectorAll("[data-project-image]")) {
   const useCover = () => {
     image.hidden = true;
@@ -20,68 +63,8 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     { threshold: 0.15 },
   );
   document
-    .querySelectorAll(".cover")
-    .forEach((cover) => observer.observe(cover));
-}
-
-for (const directory of document.querySelectorAll("[data-work]")) {
-  const filters = [...directory.querySelectorAll("[data-filter]")];
-  const views = [...directory.querySelectorAll("[data-view]")];
-  const panels = [...directory.querySelectorAll("[data-work-panel]")];
-  const count = directory.querySelector("[data-work-count]");
-  const empty = directory.querySelector("[data-empty]");
-  const read = () => new URL(location.href).searchParams;
-
-  const render = () => {
-    const params = read();
-    const filter =
-      filters.find((button) => button.dataset.filter === params.get("category"))
-        ?.dataset.filter || "All Work";
-    const view = params.get("view") === "index" ? "index" : "gallery";
-    filters.forEach((button) =>
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.filter === filter),
-      ),
-    );
-    views.forEach((button) =>
-      button.setAttribute("aria-pressed", String(button.dataset.view === view)),
-    );
-    let visible = 0;
-    for (const panel of panels) {
-      const active = panel.dataset.workPanel === view;
-      panel.hidden = !active;
-      for (const item of panel.querySelectorAll("[data-categories]")) {
-        const matching =
-          filter === "All Work" ||
-          item.dataset.categories.split("|").includes(filter);
-        item.hidden = !matching;
-        if (matching && active) visible++;
-      }
-    }
-    count.textContent = visible + (visible === 1 ? " project" : " projects");
-    empty.hidden = visible > 0;
-  };
-
-  const select = (param, value, initial) => {
-    const url = new URL(location.href);
-    if (value === initial) url.searchParams.delete(param);
-    else url.searchParams.set(param, value);
-    history.replaceState(null, "", url);
-    render();
-  };
-  filters.forEach((button) =>
-    button.addEventListener("click", () =>
-      select("category", button.dataset.filter, "All Work"),
-    ),
-  );
-  views.forEach((button) =>
-    button.addEventListener("click", () =>
-      select("view", button.dataset.view, "gallery"),
-    ),
-  );
-  window.addEventListener("popstate", render);
-  render();
+    .querySelectorAll(".cover, .story-photos img")
+    .forEach((element) => observer.observe(element));
 }
 
 const inquiry = document.querySelector("[data-inquiry]");
