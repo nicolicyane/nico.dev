@@ -1,6 +1,6 @@
 # Nicole Licyane — Creative Portfolio
 
-An English-language portfolio for a Brazilian designer and creative developer. The site includes Home, a filterable Work directory with Gallery and Index views, individual project pages, About, and a project inquiry form.
+An English-language portfolio for a Brazilian designer and creative developer. The site includes Home, individual project pages, About, and a project inquiry form.
 
 ## Run locally
 
@@ -29,16 +29,16 @@ This project uses a small Node.js server rather than Next.js. The included `verc
 
 ## Design and interaction
 
-Home keeps the introduction fixed beside an independently scrolling gallery. Design, Dev and Branding sit in a fixed bar above the project list. On narrow screens the introduction moves above the category bar. Category links work without JavaScript and can be opened directly with the `discipline` URL parameter. Work offers a separate archive with Gallery and Index views.
+Home keeps the introduction fixed beside an independently scrolling gallery. Design, Dev and Branding sit in a fixed bar above the project list. On narrow screens the introduction moves above the category bar. Category links work without JavaScript and can be opened directly with the `discipline` URL parameter.
 
-About, project cases and Contact use a centered reading column with back navigation. The archive uses the same project cards as Home, with extra width for its grid and index. React renders complete HTML on the server, with browser JavaScript for category selection, archive controls and inquiry feedback. CSS handles layout and motion. Zod validates the server-side schema.
+About, project cases and Contact use a centered reading column with back navigation. React renders complete HTML on the server, with browser JavaScript for category selection and inquiry feedback. CSS handles layout and motion. Zod validates the server-side schema.
 
 ## Update content
 
 | File | Contents |
 | --- | --- |
 | [src/content.ts](src/content.ts) | Profile defaults, projects, categories, available case fields |
-| [src/work.tsx](src/work.tsx) | Gallery, index, project pages and case modules |
+| [src/work.tsx](src/work.tsx) | Gallery, project pages and case modules |
 | [src/layout.tsx](src/layout.tsx) | Site navigation, footer and metadata |
 | [src/contact.tsx](src/contact.tsx) | Inquiry form and non-JavaScript feedback |
 | [public/styles.css](public/styles.css) | Color, typography and spacing tokens, responsive layouts and motion |

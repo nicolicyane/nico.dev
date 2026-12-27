@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { profile, projects } from "./content.js";
 import { Document, NotFound } from "./layout.js";
 import { Home, About } from "./pages.js";
-import { Work, Case } from "./work.js";
+import { Case } from "./work.js";
 import { Contact } from "./contact.js";
 import { submitInquiry } from "./delivery.js";
 import type { InquiryFeedback } from "./inquiry.js";
@@ -25,11 +25,6 @@ const routes = {
     Home,
     profile.role,
     "Nicole Licyane is a Brazilian designer and creative developer working across digital products, websites and creative technology.",
-  ],
-  "/work": [
-    Work,
-    "Work",
-    "Browse Nicole Licyane’s project directory by discipline or contribution.",
   ],
   "/about": [
     About,
@@ -140,6 +135,11 @@ export const server = createServer(
         send(res, 405, "text/plain", "Method not allowed");
         return;
       }
+      if (path === "/work") {
+        res.writeHead(301, { Location: "/" });
+        res.end();
+        return;
+      }
       if (path === "/sitemap.xml") {
         const paths = [
           ...Object.keys(routes),
@@ -173,7 +173,9 @@ export const server = createServer(
             "Cache-Control",
             ext === ".css" || ext === ".js"
               ? "no-cache"
-              : "public, max-age=3600",
+              : ext === ".woff2"
+                ? "public, max-age=2592000"
+                : "public, max-age=3600",
           );
           send(res, 200, type, asset);
           return;
