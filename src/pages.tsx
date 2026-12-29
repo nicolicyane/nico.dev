@@ -7,18 +7,15 @@ export function Home({ discipline }: { discipline?: string | null }) {
     <>
       <section className="home-intro" aria-labelledby="portfolio-title">
         <svg className="home-pencil-stars" viewBox="0 0 800 800" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <filter id="pencil-grain" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="8" result="grain" />
-              <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="rough" />
-              <feComposite in="rough" in2="grain" operator="in" />
-            </filter>
-          </defs>
-          <g filter="url(#pencil-grain)">
-            <path d="M70 -30L104 19L160 29L122 65L131 132L73 101L8 134L29 70L-17 39L42 21Z" />
-            <path d="M797 461L824 514L883 531L833 565L824 626L784 584L719 586L754 536L746 481L782 504Z" />
-            <path d="M691 621L740 685L822 657L798 733L851 799L765 795L719 854L702 777L621 754L690 715Z" />
-          </g>
+          <svg x="-17" y="-30" width="177" height="164" viewBox="0 0 203 158" preserveAspectRatio="none">
+            <image href="/estrela1.png?v=2" width="210" height="165" />
+          </svg>
+          <svg x="719" y="461" width="164" height="165" viewBox="73 8 127 178" preserveAspectRatio="none">
+            <image href="/estrela2.png" width="200" height="194" />
+          </svg>
+          <svg x="621" y="621" width="230" height="233" viewBox="54 60 240 197" preserveAspectRatio="none">
+            <image href="/estrela3.png" width="294" height="257" />
+          </svg>
         </svg>
         <nav className="home-contact-links" aria-label="Contact links">
           {profile.linkedIn && (

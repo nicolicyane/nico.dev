@@ -60,7 +60,7 @@ export function Document({
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/star.svg?v=2" type="image/svg+xml" />
         <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/styles.css?v=42" />
+        <link rel="stylesheet" href="/styles.css?v=47" />
         <script type="module" src="/interactions.js?v=18" />
       </head>
       <body>
