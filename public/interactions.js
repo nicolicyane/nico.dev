@@ -148,8 +148,54 @@ if (portfolio) {
   const projects = portfolio.querySelectorAll("[data-disciplines]");
   const status = portfolio.querySelector("[data-portfolio-status]");
   const scrollPanel = portfolio.querySelector("[data-portfolio-scroll]");
+  let scrollTarget = scrollPanel.scrollTop;
+  let scrollPosition = scrollPanel.scrollTop;
+  let scrollFrame = null;
+  let lastScrollTime = null;
+
+  const stopScroll = () => {
+    if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
+    scrollFrame = null;
+    lastScrollTime = null;
+    scrollTarget = scrollPanel.scrollTop;
+    scrollPosition = scrollPanel.scrollTop;
+  };
+  const animateScroll = (time) => {
+    const elapsed = lastScrollTime === null ? 16 : Math.min(time - lastScrollTime, 64);
+    lastScrollTime = time;
+    const max = Math.max(0, scrollPanel.scrollHeight - scrollPanel.clientHeight);
+    scrollTarget = Math.max(0, Math.min(scrollTarget, max));
+    const distance = scrollTarget - scrollPosition;
+    if (Math.abs(distance) < 1) {
+      scrollPanel.scrollTop = scrollTarget;
+      stopScroll();
+      return;
+    }
+    scrollPosition += distance * (1 - Math.exp(-elapsed / 85));
+    scrollPanel.scrollTop = scrollPosition;
+    scrollFrame = requestAnimationFrame(animateScroll);
+  };
+  scrollPanel.addEventListener("wheel", (event) => {
+    if (reducedMotion.matches || event.ctrlKey || event.shiftKey ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.cancelable) return;
+    // Preserve the trackpad's native momentum for small, precise gestures.
+    if (event.deltaMode === 0 && Math.abs(event.deltaY) < 40) {
+      stopScroll();
+      return;
+    }
+    event.preventDefault();
+    if (scrollFrame === null) scrollTarget = scrollPosition = scrollPanel.scrollTop;
+    const unit = event.deltaMode === 1 ? 24 : event.deltaMode === 2 ? scrollPanel.clientHeight : 1;
+    const max = Math.max(0, scrollPanel.scrollHeight - scrollPanel.clientHeight);
+    scrollTarget = Math.max(0, Math.min(scrollTarget + event.deltaY * unit, max));
+    if (scrollFrame === null) scrollFrame = requestAnimationFrame(animateScroll);
+  }, { passive: false });
+  scrollPanel.addEventListener("pointerdown", stopScroll);
+  scrollPanel.addEventListener("keydown", stopScroll);
+  reducedMotion.addEventListener("change", stopScroll);
 
   const renderDiscipline = () => {
+    stopScroll();
     const discipline = new URL(location.href).searchParams.get("discipline");
     const active =
       links.find((link) => link.dataset.discipline === discipline) ?? links[0];

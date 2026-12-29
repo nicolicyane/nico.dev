@@ -6,6 +6,20 @@ export function Home({ discipline }: { discipline?: string | null }) {
   return (
     <>
       <section className="home-intro" aria-labelledby="portfolio-title">
+        <svg className="home-pencil-stars" viewBox="0 0 800 800" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="pencil-grain" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="8" result="grain" />
+              <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="rough" />
+              <feComposite in="rough" in2="grain" operator="in" />
+            </filter>
+          </defs>
+          <g filter="url(#pencil-grain)">
+            <path d="M70 -30L104 19L160 29L122 65L131 132L73 101L8 134L29 70L-17 39L42 21Z" />
+            <path d="M797 461L824 514L883 531L833 565L824 626L784 584L719 586L754 536L746 481L782 504Z" />
+            <path d="M691 621L740 685L822 657L798 733L851 799L765 795L719 854L702 777L621 754L690 715Z" />
+          </g>
+        </svg>
         <nav className="home-contact-links" aria-label="Contact links">
           {profile.linkedIn && (
             <a href={profile.linkedIn}>LinkedIn <DiagonalArrow /></a>
@@ -15,18 +29,27 @@ export function Home({ discipline }: { discipline?: string | null }) {
           )}
         </nav>
         <div className="home-intro-content">
-          <img
-            className="home-intro-portrait"
-            src={profile.portrait || "/portrait.webp"}
-            width={758}
-            height={820}
-            alt={profile.portrait ? `Portrait of ${profile.name}` : ""}
-            fetchPriority="high"
-          />
+          <div className="home-intro-portrait">
+            <img
+              src="/nico-home-cutout.png"
+              width={960}
+              height={1280}
+              alt={`Portrait of ${profile.name}`}
+              fetchPriority="high"
+            />
+            <img
+              className="home-portrait-hover"
+              src="/nico-home-hover-cutout.png"
+              width={960}
+              height={1280}
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
           <div>
             <h1 id="portfolio-title">
-              <span className="home-intro-name">Hi, I’m {profile.name}.</span>
-              <span className="home-intro-role">{profile.role}.</span>
+              <span className="home-intro-name">Heyy! I'm Nico Licyane,</span>{" "}
+              <span className="home-intro-role">A Product Designer and Developer.</span>
             </h1>
             <div className="home-intro-links">
               <a href="/about">About me <DiagonalArrow /></a>

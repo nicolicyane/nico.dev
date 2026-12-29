@@ -18,6 +18,7 @@ const staticTypes = new Map([
   [".jpg", "image/jpeg"],
   [".jpeg", "image/jpeg"],
   [".woff2", "font/woff2"],
+  [".ttf", "font/ttf"],
   [".pdf", "application/pdf"],
 ]);
 const routes = {
@@ -173,7 +174,7 @@ export const server = createServer(
             "Cache-Control",
             ext === ".css" || ext === ".js"
               ? "no-cache"
-              : ext === ".woff2"
+              : ext === ".woff2" || ext === ".ttf"
                 ? "public, max-age=2592000"
                 : "public, max-age=3600",
           );

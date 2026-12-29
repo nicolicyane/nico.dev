@@ -48,6 +48,7 @@ export function Document({
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#ffffff" />
+        <script src="/theme.js?v=2" />
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
@@ -59,8 +60,8 @@ export function Document({
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/star.svg?v=2" type="image/svg+xml" />
         <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/styles.css?v=39" />
-        <script type="module" src="/interactions.js?v=17" />
+        <link rel="stylesheet" href="/styles.css?v=42" />
+        <script type="module" src="/interactions.js?v=18" />
       </head>
       <body>
         <a href={isHome ? "#project-gallery" : "#main"} className="skip">
